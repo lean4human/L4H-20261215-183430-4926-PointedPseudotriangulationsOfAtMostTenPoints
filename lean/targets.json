@@ -9,5 +9,37 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-183430-4926-PointedPseudotriangulationsOfAtMostTenPoints",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "cb598e289f3d6f09e384b578797b26516595f7989c650fa8ac1119c703dc680e",
+      "source": {
+        "revision": "df4b982919224c681c9d4077f36176e8f9c035c6",
+        "path": "README.md",
+        "sha256": "3a6619efd2abdff547f5b834ac25bc68b9023af2a107d971229c2c78ca42e72e",
+        "authors": [
+          "Hervé Brönnimann",
+          "Lutz Kettner",
+          "Michel Pocchiola",
+          "Jack Snoeyink",
+          "Oswin Aichholzer"
+        ],
+        "locator": "Problem 40, Partial and Related Results, first sentence on sets of at most ten points",
+        "prior_credit": "The Open Problems Project credits Hervé Brönnimann, Lutz Kettner, Michel Pocchiola and Jack Snoeyink for sets of at most nine points. It attributes the ten-point result to Oswin Aichholzer in a personal communication dated March 28, 2002. Aichholzer, David Orden, Francisco Santos and Bettina Speckmann later reported counts through ten points."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every set $S$ of at most ten planar points in general position, the number of pointed pseudotriangulations of $S$ is at least the number of triangulations of $S$. Equality implies that every point of $S$ is a vertex of its convex hull.",
+          "title": "Pointed pseudotriangulations and triangulations of at most ten points",
+          "value": "The bounded claim tests both the comparison and its equality condition on the very same input. It separates the published small cases from the conjecture for arbitrarily many points."
+        },
+        "zh": {
+          "statement": "设平面点集 $S$ 至多有十个点，且各点处于一般位置。$S$ 的尖伪三角剖分数至少等于其三角剖分数。若两数相等，则 $S$ 的每个点都是其凸包的顶点。",
+          "title": "至多十点的尖伪三角剖分数与三角剖分数",
+          "value": "这个有限范围的命题对同一点集同时检验数量比较和等号条件，准确界定了已有枚举结果覆盖的点数。"
+        }
+      }
+    }
+  }
 }
