@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "all sets",
+      "id": "domain",
+      "lean_fragment": "abbrev Planar40 := ℝ × ℝ\n\ndef det40 (a b c : Planar40) : ℝ :=\n  (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)\n\ndef general40 {n : ℕ} (p : Fin n → Planar40) : Prop :=\n  Function.Injective p ∧ ∀ i j k, i ≠ j → j ≠ k → k ≠ i →\n    det40 (p i) (p j) (p k) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at most $10$ points",
+      "id": "bound",
+      "lean_fragment": "∀ (n : ℕ) (p : Fin n → Planar40), n ≤ 10 → general40 p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture",
+      "id": "ordinary",
+      "lean_fragment": "abbrev Graph40 (n : ℕ) := Fin n → Fin n → Prop\n\ndef plane40 {n : ℕ} (p : Fin n → Planar40) (e : Graph40 n) : Prop :=\n  (∀ i, ¬ e i i) ∧ (∀ i j, e i j → e j i) ∧\n  ∀ i j k l, e i j → e k l →\n    ¬ (det40 (p i) (p j) (p k) * det40 (p i) (p j) (p l) < 0 ∧\n       det40 (p k) (p l) (p i) * det40 (p k) (p l) (p j) < 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture",
+      "id": "pointed",
+      "lean_fragment": "def pointed40 {n : ℕ} (p : Fin n → Planar40) (e : Graph40 n) : Prop :=\n  plane40 p e ∧ ∀ i, ∃ u v : ℝ, ∀ j, e i j →\n    u * (p j).1 + v * (p j).2 < u * (p i).1 + v * (p i).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture",
+      "id": "count",
+      "lean_fragment": "def maximal40 {n : ℕ} (r : Graph40 n → Prop) (e : Graph40 n) : Prop :=\n  r e ∧ ∀ f, r f → (∀ i j, e i j → f i j) → f = e\n\nnoncomputable def count40 {n : ℕ} (r : Graph40 n → Prop) : ℕ :=\n  Nat.card {e : Graph40 n // maximal40 r e}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture",
+      "id": "comparison",
+      "lean_fragment": "count40 (plane40 p) ≤ count40 (pointed40 p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture",
+      "id": "equality",
+      "lean_fragment": "(count40 (plane40 p) = count40 (pointed40 p) →\n      ∀ i, ∃ u v : ℝ, ∀ j, j ≠ i →\n        u * (p j).1 + v * (p j).2 < u * (p i).1 + v * (p i).2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-df4b982919224c681c9d4077f36176e8f9c035c6",
+  "reading": {
+    "en": {
+      "contribution": "The bounded claim tests both the comparison and its equality condition on the very same input. It separates the published small cases from the conjecture for arbitrarily many points.",
+      "credit": "The Open Problems Project credits Hervé Brönnimann, Lutz Kettner, Michel Pocchiola and Jack Snoeyink for sets of at most nine points. It attributes the ten-point result to Oswin Aichholzer in a personal communication dated March 28, 2002. Aichholzer, David Orden, Francisco Santos and Bettina Speckmann later reported counts through ten points.",
+      "motivation": "Interior points let some ordinary triangulations lose pointedness. Comparing both totals on every small configuration tests whether the additional pointed graphs more than compensate for that loss.",
+      "statement": "For every set $S$ of at most ten planar points in general position, the number of pointed pseudotriangulations of $S$ is at least the number of triangulations of $S$. Equality implies that every point of $S$ is a vertex of its convex hull.",
+      "title": "Pointed pseudotriangulations and triangulations of at most ten points"
+    },
+    "zh": {
+      "contribution": "这个有限范围的命题对同一点集同时检验数量比较和等号条件，准确界定了已有枚举结果覆盖的点数。",
+      "credit": "The Open Problems Project 将九点以内的结果归于 Hervé Brönnimann、Lutz Kettner、Michel Pocchiola 和 Jack Snoeyink，十点的结果引自 Oswin Aichholzer 于 2002 年 3 月 28 日的私人通信。后来 Aichholzer、David Orden、Francisco Santos 和 Bettina Speckmann 公开报告了十点以内的计数。",
+      "motivation": "内部点可能使普通三角剖分失去尖性。在每个小规模点集上分别计算两类剖分的数量，就能检验新增的尖伪三角剖分能否弥补这一差额。",
+      "statement": "设平面点集 $S$ 至多有十个点，且各点处于一般位置。$S$ 的尖伪三角剖分数至少等于其三角剖分数。若两数相等，则 $S$ 的每个点都是其凸包的顶点。",
+      "title": "至多十点的尖伪三角剖分数与三角剖分数"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-183430-4926-PointedPseudotriangulationsOfAtMostTenPoints",
+  "review_scope": {
+    "boundary_cases": "For zero, one or two points, the maximal graph is unique in both models and all points are extreme. For three points there is a unique triangle. If every point is extreme, every noncrossing graph is pointed because each vertex admits a strictly exposing functional. The two counts then agree. A nonconvex configuration in general position has an interior point.",
+    "correspondence": {
+      "conclusion": "The pointed count dominates the ordinary count. An equality forces every indexed point to be extreme. The case with no interior points follows directly from the same maximality conditions.",
+      "correspondence": "A symmetric irreflexive relation specifies one undirected graph. Inclusion-maximal noncrossing graphs give triangulations. Imposing pointedness before maximizing gives the minimum-edge pseudotriangulations. The indexing is fixed before counting so neither permutations nor planar symmetries add extra copies. The subtype of graphs is finite.",
+      "definitions": "On a set with no collinear triple, two distinct straight edges cross properly precisely when both determinant products are negative. All neighbors lie strictly on one side of a line through a vertex exactly when it is pointed. A linear functional strictly maximized at one point exposes it as a hull vertex.",
+      "hypotheses": "The cited public enumeration covers all planar order types in general position up to and including ten points. No bound on the number of interior points is imposed beyond this size limit.",
+      "reviewer": "site-review-t0J0-asDQW685oce1RVre2QGlDWtB6NiFJu1royq2QU",
+      "scope": "The source reports the small cases together. It treats the general conjecture separately. The next sentence compares different configurations against a convex polygon and has a different conclusion.",
+      "source_statement": "The words The conjecture refer to both the opening comparison and the equality condition immediately before the quoted sentence. The two historical attributions divide the range of one result."
+    },
+    "dependencies": "Rote, Santos and Streinu, Theorem 2.7, identifies maximal pointed noncrossing graphs with minimum-edge pseudotriangulations. Theorem 2.5 gives the edge count. The finite numerical evidence is not taken as a Lean hypothesis.",
+    "domains": "An injective indexing fixes one real coordinate pair per point. The determinant of every triple of distinct points is nonzero. The finite number of indices ranges through ten inclusive.",
+    "nonvacuity": "A triangle with its centroid is a four-point example with an interior point. Its ordinary triangulation is unique and it has three pointed pseudotriangulations. A regular decagon attains the upper input size and has equal counts.",
+    "preparer": "site-publication-df4b982919224c681c9d4077f36176e8f9c035c6",
+    "reviewer": "site-review-t0J0-asDQW685oce1RVre2QGlDWtB6NiFJu1royq2QU",
+    "source_sha256": "3a6619efd2abdff547f5b834ac25bc68b9023af2a107d971229c2c78ca42e72e",
+    "target_digest": "cb598e289f3d6f09e384b578797b26516595f7989c650fa8ac1119c703dc680e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hervé Brönnimann",
+      "Lutz Kettner",
+      "Michel Pocchiola",
+      "Jack Snoeyink",
+      "Oswin Aichholzer"
+    ],
+    "locator": "Problem 40, Partial and Related Results, first sentence on sets of at most ten points",
+    "path": "README.md",
+    "prior_credit": "The Open Problems Project credits Hervé Brönnimann, Lutz Kettner, Michel Pocchiola and Jack Snoeyink for sets of at most nine points. It attributes the ten-point result to Oswin Aichholzer in a personal communication dated March 28, 2002. Aichholzer, David Orden, Francisco Santos and Bettina Speckmann later reported counts through ten points.",
+    "revision": "df4b982919224c681c9d4077f36176e8f9c035c6",
+    "sha256": "3a6619efd2abdff547f5b834ac25bc68b9023af2a107d971229c2c78ca42e72e"
+  },
+  "source_digest": "3a6619efd2abdff547f5b834ac25bc68b9023af2a107d971229c2c78ca42e72e",
+  "sources": {
+    "README.md": {
+      "sha256": "3a6619efd2abdff547f5b834ac25bc68b9023af2a107d971229c2c78ca42e72e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\nabbrev Planar40 := ℝ × ℝ\n\ndef det40 (a b c : Planar40) : ℝ :=\n  (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)\n\ndef general40 {n : ℕ} (p : Fin n → Planar40) : Prop :=\n  Function.Injective p ∧ ∀ i j k, i ≠ j → j ≠ k → k ≠ i →\n    det40 (p i) (p j) (p k) ≠ 0\n\nabbrev Graph40 (n : ℕ) := Fin n → Fin n → Prop\n\ndef plane40 {n : ℕ} (p : Fin n → Planar40) (e : Graph40 n) : Prop :=\n  (∀ i, ¬ e i i) ∧ (∀ i j, e i j → e j i) ∧\n  ∀ i j k l, e i j → e k l →\n    ¬ (det40 (p i) (p j) (p k) * det40 (p i) (p j) (p l) < 0 ∧\n       det40 (p k) (p l) (p i) * det40 (p k) (p l) (p j) < 0)\n\ndef pointed40 {n : ℕ} (p : Fin n → Planar40) (e : Graph40 n) : Prop :=\n  plane40 p e ∧ ∀ i, ∃ u v : ℝ, ∀ j, e i j →\n    u * (p j).1 + v * (p j).2 < u * (p i).1 + v * (p i).2\n\ndef maximal40 {n : ℕ} (r : Graph40 n → Prop) (e : Graph40 n) : Prop :=\n  r e ∧ ∀ f, r f → (∀ i j, e i j → f i j) → f = e\n\nnoncomputable def count40 {n : ℕ} (r : Graph40 n → Prop) : ℕ :=\n  Nat.card {e : Graph40 n // maximal40 r e}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Fin n → Planar40), n ≤ 10 → general40 p →\n    count40 (plane40 p) ≤ count40 (pointed40 p) ∧\n    (count40 (plane40 p) = count40 (pointed40 p) →\n      ∀ i, ∃ u v : ℝ, ∀ j, j ≠ i →\n        u * (p j).1 + v * (p j).2 < u * (p i).1 + v * (p i).2)\n",
+    "state": "preparing",
+    "target_digest": "cb598e289f3d6f09e384b578797b26516595f7989c650fa8ac1119c703dc680e"
+  },
+  "target_id": "proposition"
+}
