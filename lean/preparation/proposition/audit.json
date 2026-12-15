@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "domain",
+      "conclusion": "The point set is planar, injectively labeled, and has no three collinear points.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The source records the comparison for at most ten points. The cited enumeration inspects every general-position order type through ten points. Table 2 lists a minimum ratio strictly above one in every cell with a positive number of interior points. Convex sets have identical maximal pointed and maximal noncrossing graphs, so equality is exactly the convex case in this range. https://arxiv.org/pdf/math/0601747v2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "bound",
+      "conclusion": "The universal comparison is restricted to at most ten points, including ten exactly.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The source records the comparison for at most ten points. The cited enumeration inspects every general-position order type through ten points. Table 2 lists a minimum ratio strictly above one in every cell with a positive number of interior points. Convex sets have identical maximal pointed and maximal noncrossing graphs, so equality is exactly the convex case in this range. https://arxiv.org/pdf/math/0601747v2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "ordinary",
+      "conclusion": "The ordinary count uses maximal noncrossing straight-line graphs on the fixed set.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The source records the comparison for at most ten points. The cited enumeration inspects every general-position order type through ten points. Table 2 lists a minimum ratio strictly above one in every cell with a positive number of interior points. Convex sets have identical maximal pointed and maximal noncrossing graphs, so equality is exactly the convex case in this range. https://arxiv.org/pdf/math/0601747v2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "pointed",
+      "conclusion": "Every vertex has all incident rays in a strict open half-plane of its drawing.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The source records the comparison for at most ten points. The cited enumeration inspects every general-position order type through ten points. Table 2 lists a minimum ratio strictly above one in every cell with a positive number of interior points. Convex sets have identical maximal pointed and maximal noncrossing graphs, so equality is exactly the convex case in this range. https://arxiv.org/pdf/math/0601747v2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "count",
+      "conclusion": "The finite cardinality counts labeled spanning graphs by their edges without ordering the segments.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The source records the comparison for at most ten points. The cited enumeration inspects every general-position order type through ten points. Table 2 lists a minimum ratio strictly above one in every cell with a positive number of interior points. Convex sets have identical maximal pointed and maximal noncrossing graphs, so equality is exactly the convex case in this range. https://arxiv.org/pdf/math/0601747v2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "comparison",
+      "conclusion": "The pointed pseudotriangulation count is at least the ordinary triangulation count, including equality.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The source records the comparison for at most ten points. The cited enumeration inspects every general-position order type through ten points. Table 2 lists a minimum ratio strictly above one in every cell with a positive number of interior points. Convex sets have identical maximal pointed and maximal noncrossing graphs, so equality is exactly the convex case in this range. https://arxiv.org/pdf/math/0601747v2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty, singleton and two-point configurations have the same unique maximal graph in both counted classes if in scope. The convex-minimum target starts at three.",
+      "clause": "equality",
+      "conclusion": "If the exact finite counts agree, the point set is in convex position.",
+      "definitions": "The determinant test excludes crossings. Pointedness places every incident edge in an open half-plane. Maximality is by edge inclusion.",
+      "dependencies": "Lean 4.35.0 elaborated the exact target. The survey characterizes pointed pseudotriangulations by maximal pointed noncrossing graphs.",
+      "hypotheses": "Distinct labels designate distinct points. General position excludes collinear triples, so overlaps or a vertex inside a segment cannot occur.",
+      "nonvacuity": "Convex polygons give admissible finite examples. Lean additionally checked finiteness of the graph type and of its subtype of maximal graphs.",
+      "quantifiers": "The size and planar labels range universally, subject to general position and the stated restrictions for this claim.",
+      "scope_and_credit": "The source records the comparison for at most ten points. The cited enumeration inspects every general-position order type through ten points. Table 2 lists a minimum ratio strictly above one in every cell with a positive number of interior points. Convex sets have identical maximal pointed and maximal noncrossing graphs, so equality is exactly the convex case in this range. https://arxiv.org/pdf/math/0601747v2",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1980c55bfd8c754c0896f087daf75e94699218a58e005fcf9f6164d2d5f4120a",
+  "repository": "lean4human/L4H-20261215-183430-4926-PointedPseudotriangulationsOfAtMostTenPoints",
+  "reviewer_operation": "site-review-t0J0-asDQW685oce1RVre2QGlDWtB6NiFJu1royq2QU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source records the comparison for at most ten points. The cited enumeration inspects every general-position order type through ten points. Table 2 lists a minimum ratio strictly above one in every cell with a positive number of interior points. Convex sets have identical maximal pointed and maximal noncrossing graphs, so equality is exactly the convex case in this range. https://arxiv.org/pdf/math/0601747v2",
+  "source_digest": "3a6619efd2abdff547f5b834ac25bc68b9023af2a107d971229c2c78ca42e72e",
+  "target_id": "proposition"
+}
